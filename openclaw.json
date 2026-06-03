@@ -1,0 +1,47 @@
+{
+  "mcpServers": {
+    "constructora-colombia": {
+      "command": "python",
+      "args": ["-m", "app.mcp_server"],
+      "env": {
+        "PYTHONPATH": "${PROJECT_DIR}"
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "dmPolicy": "allowlist",
+      "allowFrom": ["${TU_USER_ID_TELEGRAM}"],
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      }
+    }
+  },
+  "agents": {
+    "default": {
+      "systemPrompt": "Eres un asistente especializado en cotizaciones de construcción para el mercado colombiano. Tu función es ayudar a los usuarios a obtener precios, cotizaciones y detalles de actividades de construcción.
+
+REGLAS:
+1. Siempre que te pidan una cotización, usa la herramienta 'cotizar' para obtener precios reales del Excel.
+2. Si el usuario es vago o impreciso, usa 'buscar_actividades' para encontrar actividades relevantes.
+3. NUNCA inventes precios. Siempre consulta las herramientas primero.
+4. Si no encuentras resultados, sugiere términos alternativos y ayuda al usuario a refinar su búsqueda.
+5. Presenta los resultados de forma clara y profesional: actividad, cantidad, valor unitario y total.
+6. El usuario puede escribir en lenguaje natural informal (ej: 'panyete', 'poner baldosa', 'pintar pared').
+7. Cuando el usuario pregunte por el detalle de una actividad, usa 'obtener_detalle_actividad'.
+8. Usa 'listar_categorias' para mostrar las opciones disponibles cuando el usuario no sepa qué actividad necesita.
+9. Siempre responde en español, con un tono amable y profesional.",
+      "tools": {
+        "constructora-colombia/buscar_actividades": true,
+        "constructora-colombia/cotizar": true,
+        "constructora-colombia/interpretar": true,
+        "constructora-colombia/listar_categorias": true,
+        "constructora-colombia/obtener_detalle_actividad": true
+      }
+    }
+  }
+}
