@@ -32,6 +32,25 @@ Usuario ← Telegram
 | `listar_categorias` | Lista los 18 capítulos de construcción disponibles |
 | `obtener_detalle_actividad` | Desglose completo de recursos y precios unitarios |
 
+## Uso con OpenCode (CLI)
+
+```bash
+cd /opt/constructora
+opencode
+```
+
+OpenCode leerá `AGENTS.md` automáticamente y cargará las 5 herramientas MCP desde `opencode.json`. Puedes empezar a preguntar en lenguaje natural.
+
+## Uso con OpenClaw Gateway (Telegram)
+
+```bash
+# 1. Configurar y ejecutar setup
+TELEGRAM_BOT_TOKEN="123:abc" TELEGRAM_USER_ID="123456" bash deploy/setup.sh
+
+# 2. Iniciar Gateway
+openclaw gateway
+```
+
 ## Instalación en Ubuntu
 
 ```bash
@@ -41,9 +60,6 @@ cd /opt/constructora
 
 # 2. Ejecutar setup
 TELEGRAM_BOT_TOKEN="123:abc" TELEGRAM_USER_ID="123456" bash deploy/setup.sh
-
-# 3. Iniciar OpenClaw Gateway
-openclaw gateway
 ```
 
 El `setup.sh`:
